@@ -1,0 +1,1085 @@
+<title>Tolulope Pedro Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ===================================================================
+   TOLULOPE PEDRO — instructional design portfolio
+   Bone ground, graphite ink, electric blue. Each case study borrows
+   its own course's accent so the work colours the page, not the shell.
+   =================================================================== */
+:root{
+  --bone:#F7F6F3; --stone:#EBE8E1; --card:#FFFFFF;
+  --ink:#111110; --ink-2:#403E39; --mute:#6E6B62; --line:#DEDACF;
+  --accent:#1F3BE0; --accent-soft:#E6E9FD;
+  --ok:#17673F;
+  --proj:#1F3BE0; --proj-soft:#E6E9FD;   /* overridden per case study */
+
+  --disp:'Bricolage Grotesque','Archivo',system-ui,sans-serif;
+  --body:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+
+  --wide:1240px; --mid:1020px; --narrow:720px;
+  --gut:clamp(20px,5vw,60px); --sec:clamp(64px,8vw,132px);
+  --e:cubic-bezier(.22,1,.36,1);
+  --navh:66px;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; background:var(--bone); color:var(--ink); font-family:var(--body);
+  font-size:1.0313rem; line-height:1.68; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+h1,h2,h3,h4{ margin:0; font-family:var(--disp); font-weight:700; letter-spacing:-.025em; text-wrap:balance; }
+h1{ font-size:clamp(2.5rem,5.6vw,4.6rem); line-height:1; font-weight:800; letter-spacing:-.04em; }
+h2{ font-size:clamp(1.85rem,3.4vw,2.9rem); line-height:1.08; }
+h3{ font-size:clamp(1.18rem,1.7vw,1.44rem); line-height:1.24; }
+h4{ font-size:1.0313rem; font-family:var(--body); font-weight:600; letter-spacing:0; }
+p{ margin:0; } a{ color:inherit; } button{ font:inherit; color:inherit; }
+
+.wrap{ max-width:var(--wide); margin:0 auto; padding-inline:var(--gut); }
+.mid{ max-width:var(--mid); margin:0 auto; padding-inline:var(--gut); }
+.narrow{ max-width:var(--narrow); margin:0 auto; padding-inline:var(--gut); }
+.sec{ padding-block:var(--sec); }
+.sec-s{ padding-block:clamp(44px,5.5vw,84px); }
+.stone{ background:var(--stone); }
+.lab{ font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em; text-transform:uppercase; color:var(--proj); margin:0 0 14px; }
+.lab-m{ color:var(--mute); }
+.lede{ font-size:clamp(1.02rem,1.3vw,1.14rem); line-height:1.66; color:var(--ink-2); max-width:64ch; }
+.head{ display:flex; flex-direction:column; gap:14px; margin-bottom:clamp(30px,4vw,54px); }
+.head.c{ align-items:center; text-align:center; }
+
+.btn{ position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center;
+  justify-content:center; gap:8px; font-family:var(--body);
+  font-size:.8125rem; font-weight:600; letter-spacing:.04em; text-decoration:none; padding:14px 26px;
+  border-radius:4px; cursor:pointer; border:1.5px solid transparent; white-space:nowrap;
+  transition:transform .22s var(--e), color .28s var(--e), border-color .28s var(--e), box-shadow .22s var(--e); }
+.btn::before{ content:""; position:absolute; inset:0; z-index:-1; transform:scaleX(0); transform-origin:left center;
+  transition:transform .45s var(--e); }
+.btn:hover::before, .btn:focus-visible::before{ transform:scaleX(1); }
+.btn:active{ transform:translateY(0) scale(.975); }
+.b-fill{ background:var(--ink); color:var(--bone); }
+.b-fill::before{ background:var(--proj); }
+.b-fill:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(17,17,16,.18); }
+.b-line{ background:transparent; color:var(--ink); border-color:var(--line); }
+.b-line::before{ background:var(--ink); }
+.b-line:hover{ color:var(--bone); border-color:var(--ink); transform:translateY(-2px); }
+.b-sm{ padding:10px 18px; font-size:.75rem; }
+.btn:focus-visible{ outline:2px solid var(--proj); outline-offset:2px; }
+.btns{ display:flex; flex-wrap:wrap; gap:11px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:8px; }
+
+/* nav */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(247,246,243,.93);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.nav-in{ max-width:var(--wide); margin:0 auto; padding-inline:var(--gut); height:var(--navh); display:flex; align-items:center; gap:16px; }
+.brand{ font-family:var(--disp); font-size:1.06rem; font-weight:800; letter-spacing:-.03em; text-decoration:none; margin-right:auto; }
+.brand em{ font-style:normal; color:var(--accent); }
+.nlinks{ display:flex; gap:2px; }
+.nlinks a{ font-size:.8125rem; font-weight:500; text-decoration:none; color:var(--ink-2); padding:8px 12px; border-radius:4px; }
+.nlinks a{ position:relative; }
+.nlinks a::after{ content:""; position:absolute; left:12px; right:12px; bottom:4px; height:1.5px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .32s var(--e); }
+.nlinks a:hover::after{ transform:scaleX(1); }
+.nlinks a:hover{ background:var(--stone); }
+.nlinks a.on{ color:var(--accent); background:var(--accent-soft); }
+.dd{ position:relative; }
+.dd>button{ font-size:.8125rem; font-weight:500; background:none; border:0; cursor:pointer; color:var(--ink-2); padding:8px 12px; border-radius:4px; }
+.dd>button:hover,.dd.open>button{ background:var(--stone); }
+.ddm{ position:absolute; top:calc(100% + 6px); right:0; width:260px; background:var(--card); border:1px solid var(--line);
+  border-radius:8px; box-shadow:0 18px 40px rgba(17,17,16,.13); padding:6px; opacity:0; pointer-events:none;
+  transform:translateY(-5px); transition:opacity .18s var(--e), transform .18s var(--e); z-index:60; }
+.dd.open .ddm{ opacity:1; pointer-events:auto; transform:none; }
+.ddm a{ display:block; padding:9px 12px; border-radius:5px; text-decoration:none; font-size:.9063rem; }
+.ddm a:hover{ background:var(--stone); }
+.ddm a small{ display:block; font-size:.75rem; color:var(--mute); }
+.burg{ display:none; background:none; border:1px solid var(--line); border-radius:5px; width:40px; height:40px; cursor:pointer; }
+.burg span,.burg span::before,.burg span::after{ display:block; width:17px; height:1.5px; background:var(--ink); margin:0 auto; position:relative; }
+.burg span::before{ content:""; position:absolute; top:-5px; } .burg span::after{ content:""; position:absolute; top:5px; }
+
+/* ---------- DEVICE MOCKUPS ---------- */
+.rig{ display:grid; grid-template-columns:1fr 232px; gap:clamp(14px,2vw,28px); align-items:end; }
+.mac{ width:100%; }
+.mac-lid{ background:linear-gradient(#3A3A37,#232320); border-radius:12px 12px 4px 4px; padding:11px 11px 12px;
+  box-shadow:0 26px 54px rgba(17,17,16,.26), 0 2px 6px rgba(17,17,16,.16); }
+.mac-cam{ width:5px; height:5px; border-radius:50%; background:#4E4E4A; margin:0 auto 7px; }
+.mac-scr{ position:relative; aspect-ratio:16/10; background:#000; border-radius:3px; overflow:hidden; }
+.mac-scr img, .mac-scr iframe{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; border:0; opacity:0; transition:opacity 1.1s var(--e); }
+.mac-scr img.on{ opacity:1; }
+.mac-foot{ height:13px; background:linear-gradient(#D5D2CB,#A8A49C); border-radius:0 0 11px 11px; margin:0 -22px;
+  position:relative; box-shadow:0 7px 14px rgba(17,17,16,.16); }
+.mac-foot::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); top:0; width:90px; height:5px;
+  background:#908C85; border-radius:0 0 6px 6px; }
+
+.iph{ position:relative; width:100%; max-width:232px; aspect-ratio:9/19.3; background:linear-gradient(#2E2E2B,#191917);
+  border-radius:30px; padding:7px; box-shadow:0 24px 46px rgba(17,17,16,.26); justify-self:center;
+  animation:float 7s ease-in-out infinite; }
+@keyframes float{ 0%,100%{ transform:translateY(0) rotate(-1.2deg);} 50%{ transform:translateY(-13px) rotate(1.2deg);} }
+.iph-scr{ position:relative; width:100%; height:100%; border-radius:24px; overflow:hidden; background:#000; }
+.iph-scr img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; transition:opacity 1.1s var(--e); }
+.iph-scr img.on{ opacity:1; }
+.iph-isl{ position:absolute; top:13px; left:50%; transform:translateX(-50%); width:62px; height:17px; background:#0B0B0A; border-radius:11px; z-index:3; }
+.iph-tag{ text-align:center; margin-top:12px; font-family:var(--mono); font-size:.625rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.rig-cap{ margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; }
+.dots{ display:flex; gap:5px; }
+.dots i{ width:16px; height:2px; background:var(--line); display:block; transition:background .5s var(--e); }
+.dots i.on{ background:var(--proj); }
+
+/* ---------- flipbook embed ---------- */
+.flip{ margin-top:clamp(26px,3vw,40px); }
+.flip-frame{ position:relative; width:100%; aspect-ratio:16/9; min-height:420px;
+  border-radius:12px; overflow:hidden; background:var(--stone); border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(17,17,16,.12); }
+.flip-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.flip-ph{ position:absolute; inset:0; z-index:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:11px; text-align:center; padding:28px; }
+.flip-ph b{ font-family:var(--disp); font-size:1.05rem; }
+.flip-ph small{ font-size:.8438rem; color:var(--mute); max-width:46ch; line-height:1.55; }
+.flip-frame iframe{ z-index:1; background:transparent; }
+.course-frame{ aspect-ratio:16/10; min-height:460px; }
+.flip-frame.blocked iframe{ display:none; }
+.flip-cap{ margin-top:13px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; }
+.flip-kind{ font-family:var(--mono); font-size:.625rem; letter-spacing:.14em; text-transform:uppercase; color:var(--proj); }
+.flip-note{ font-size:.875rem; color:var(--mute); flex:1 1 280px; }
+.flip-out{ font-size:.8125rem; font-weight:600; color:var(--proj); text-decoration:none; border-bottom:1.5px solid currentColor; padding-bottom:1px; white-space:nowrap; }
+.flip-out:hover{ color:var(--ink); }
+@media (max-width:680px){ .flip-frame{ aspect-ratio:3/4; min-height:360px; } }
+
+/* ---------- portrait ---------- */
+.hero2{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,5vw,74px); align-items:center; }
+.port{ position:relative; }
+.port img{ width:100%; display:block; border-radius:8px; border:1px solid var(--line);
+  box-shadow:0 24px 52px rgba(17,17,16,.17); background:var(--stone); }
+.port-tag{ position:absolute; left:-10px; bottom:18px; background:var(--ink); color:var(--bone);
+  font-family:var(--mono); font-size:.625rem; letter-spacing:.13em; text-transform:uppercase;
+  padding:9px 15px; border-radius:4px; box-shadow:0 10px 24px rgba(17,17,16,.22); }
+@media (max-width:1000px){ .hero2{ grid-template-columns:1fr; } .port{ max-width:430px; margin-inline:auto; } }
+
+/* ---------- paint reveal ---------- */
+.paint{ position:relative; }
+.brush{ position:absolute; top:-7%; left:-13%; width:126%; height:116%; overflow:visible; pointer-events:none; z-index:0; }
+.brush path{ fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1600; stroke-dashoffset:1600; }
+.paint.go .brush path{ animation:stroke 1.5s cubic-bezier(.3,.8,.3,1) forwards; }
+.paint.go .brush path:nth-child(2){ animation-delay:.22s; }
+.paint.go .brush path:nth-child(3){ animation-delay:.44s; }
+@keyframes stroke{ to{ stroke-dashoffset:0; } }
+.paint .bdrift{ animation:drift 11s ease-in-out infinite 2s; transform-origin:center; }
+@keyframes drift{ 0%,100%{ transform:translate(0,0) rotate(0); } 50%{ transform:translate(7px,-10px) rotate(1.1deg); } }
+.paint img{ position:relative; z-index:1; clip-path:inset(0 0 100% 0); }
+.paint.go img{ animation:wipe 1.15s cubic-bezier(.3,.85,.3,1) .5s forwards; }
+@keyframes wipe{ to{ clip-path:inset(0 0 0 0); } }
+.paint .port-tag{ z-index:2; opacity:0; transform:translateY(9px); }
+.paint.go .port-tag{ animation:tagin .55s var(--e) 1.45s forwards; }
+@keyframes tagin{ to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){
+  .paint img{ clip-path:none !important; animation:none !important; }
+  .paint .port-tag{ opacity:1 !important; transform:none !important; }
+  .brush path{ stroke-dashoffset:0 !important; animation:none !important; }
+  .paint .bdrift{ animation:none !important; }
+}
+
+.hero-name{ font-size:clamp(2.3rem,5vw,4rem); line-height:1.02; letter-spacing:-.04em;
+  margin:0; color:var(--ink); }
+.hero-name span{ display:block; font-weight:500; color:var(--mute); font-size:.3em;
+  line-height:1.3; letter-spacing:.01em; margin-top:16px; }
+.tmns{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,30px); margin-top:30px; }
+.tmn{ margin:0; background:var(--bone); border:1px solid var(--line); border-radius:var(--r);
+  padding:clamp(22px,2.4vw,32px); display:flex; flex-direction:column; gap:18px; }
+.tmn blockquote{ margin:0; font-size:.975rem; line-height:1.62; color:var(--ink); opacity:.88; }
+.tmn blockquote::before{ content:'\201C'; font-family:var(--disp); font-size:2.4rem; line-height:0;
+  color:var(--accent); display:block; height:.5em; }
+.tmn figcaption{ margin-top:auto; font-family:var(--mono); font-size:.6875rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink); display:flex; flex-direction:column; gap:4px; }
+.tmn figcaption span{ color:var(--mute); }
+@media (max-width:900px){ .tmns{ grid-template-columns:1fr; } }
+.commits{ display:flex; flex-direction:column; gap:clamp(26px,3vw,40px); margin-top:32px; }
+.commit{ display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,1.6vw,26px); align-items:start; }
+.commit > .n{ font-family:var(--mono); font-size:.75rem; letter-spacing:.12em; color:var(--accent);
+  padding-top:.35em; }
+.commit h4{ font-size:clamp(1.05rem,1.5vw,1.28rem); letter-spacing:-.02em; margin:0 0 8px; }
+.commit p{ margin:0; color:var(--ink); opacity:.82; line-height:1.68; max-width:62ch; }
+@media (max-width:620px){ .commit{ grid-template-columns:1fr; gap:6px; } }
+.toolgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(16px,2vw,26px); margin-top:28px; }
+.toolgrid h4{ margin:0 0 6px; font-size:1.02rem; letter-spacing:-.015em; }
+.toolgrid p{ margin:0; color:var(--ink); opacity:.8; line-height:1.6; font-size:.95rem; }
+@media (max-width:760px){ .toolgrid{ grid-template-columns:1fr; } }
+
+.emb-cal{ padding:0; aspect-ratio:auto; height:auto; min-height:0; overflow:hidden; }
+.cal-fb{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  text-align:center; padding:clamp(40px,6vw,78px) 24px; }
+.cal-fb b{ font-family:var(--disp); font-size:clamp(1.3rem,2.2vw,1.9rem); letter-spacing:-.025em; }
+.cal-fb small{ color:var(--mute); font-size:.95rem; line-height:1.6; max-width:46ch; }
+
+
+/* ---------- flagship ---------- */
+.star{ padding-block:clamp(56px,7vw,110px); background:var(--proj-soft); border-block:1px solid var(--line); }
+.star-head{ max-width:64ch; margin-bottom:clamp(28px,3.5vw,46px); }
+.star-lab{ display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:.625rem;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--bone); background:var(--proj);
+  padding:6px 14px; border-radius:999px; margin:0 0 18px; }
+.star-lab i{ width:6px; height:6px; border-radius:50%; background:var(--bone); display:block; }
+.star-h{ font-size:clamp(2.2rem,4.6vw,3.7rem); line-height:1.02; letter-spacing:-.035em; }
+.star-hook{ font-family:var(--disp); font-size:clamp(1.15rem,1.9vw,1.6rem); line-height:1.3; font-weight:500;
+  letter-spacing:-.02em; color:var(--proj); margin-top:16px; }
+.star-grid{ display:grid; grid-template-columns:1.25fr .75fr; gap:clamp(28px,4vw,60px); align-items:center; }
+.star-side .spec{ background:var(--line); }
+@media (max-width:1000px){ .star-grid{ grid-template-columns:1fr; } }
+
+/* ---------- landing bands ---------- */
+.band{ padding-block:clamp(54px,6.5vw,104px); border-bottom:1px solid var(--line); }
+.band-in{ display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(30px,4.5vw,72px); align-items:center; }
+.band:nth-of-type(even) .band-in{ direction:rtl; } .band:nth-of-type(even) .band-in>*{ direction:ltr; }
+.band-tag{ font-family:var(--disp); font-size:clamp(1rem,1.3vw,1.14rem); font-weight:500; color:var(--proj); margin-bottom:8px; }
+.band h2{ margin-bottom:16px; }
+.pillrow{ display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+.pill{ font-family:var(--mono); font-size:.625rem; letter-spacing:.09em; text-transform:uppercase; padding:5px 11px;
+  border-radius:3px; background:var(--stone); color:var(--ink-2); }
+
+/* ---------- case study ---------- */
+.meta3{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.4vw,34px); }
+.meta3 h4{ font-family:var(--mono); font-size:.625rem; letter-spacing:.14em; text-transform:uppercase; color:var(--proj); margin-bottom:10px; }
+.meta3 ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.meta3 li{ font-size:.9375rem; color:var(--ink-2); }
+.spec{ display:flex; flex-wrap:wrap; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.spec div{ flex:1 1 118px; background:var(--card); padding:13px 15px; }
+.spec dt{ font-family:var(--mono); font-size:.5938rem; letter-spacing:.13em; text-transform:uppercase; color:var(--mute); }
+.spec dd{ margin:3px 0 0; font-family:var(--disp); font-weight:700; font-size:1.02rem; }
+.quote{ font-family:var(--disp); font-size:clamp(1.3rem,2.3vw,1.95rem); line-height:1.24; font-weight:700;
+  letter-spacing:-.03em; border-left:3px solid var(--proj); padding-left:24px; }
+.quote span{ color:var(--proj); }
+.art{ margin-block:clamp(22px,3vw,40px); }
+.art img{ width:100%; display:block; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+.art figcaption{ margin-top:12px; font-size:.875rem; color:var(--mute); line-height:1.55; }
+.art figcaption b{ color:var(--ink); font-weight:600; }
+.g2{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2vw,26px); }
+.g3{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,2vw,24px); }
+.pad{ padding:clamp(20px,2.3vw,28px); display:flex; flex-direction:column; gap:10px; }
+.pad p{ color:var(--mute); font-size:.9375rem; }
+.ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+.ul li{ font-size:.9375rem; color:var(--ink-2); padding-left:18px; position:relative; line-height:1.55; }
+.ul li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:1px; background:var(--proj); }
+.note{ background:var(--accent-soft); border-radius:6px; padding:18px 20px; font-size:.9375rem; color:var(--ink-2); }
+.note b{ color:var(--ink); }
+
+/* embeds */
+.emb{ position:relative; width:100%; border-radius:6px; overflow:hidden; background:var(--stone); border:1px dashed var(--line); }
+.emb[data-r="16x9"]{ aspect-ratio:16/9; } .emb[data-r="4x3"]{ aspect-ratio:4/3; } .emb[data-r="3x4"]{ aspect-ratio:3/4; }
+.emb iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.emb-ph{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:24px; text-align:center; }
+.emb-ph b{ font-family:var(--disp); font-size:1.02rem; }
+.emb-ph small{ font-size:.8125rem; color:var(--mute); max-width:44ch; line-height:1.5; }
+.emb-ph code{ font-family:var(--mono); font-size:.6875rem; background:var(--card); border:1px solid var(--line); padding:3px 8px; border-radius:3px; }
+
+/* platform */
+.cap{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:11px; border-bottom:1px solid var(--line); }
+.lvl{ font-family:var(--mono); font-size:.5625rem; letter-spacing:.11em; text-transform:uppercase; padding:3px 9px; border-radius:3px; }
+.lvl-expert{ background:var(--ink); color:var(--bone); }
+.lvl-proficient{ background:var(--accent-soft); color:var(--accent); }
+.lvl-familiar{ background:var(--stone); color:var(--mute); }
+.fit{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.fit li{ display:flex; gap:10px; font-size:.9375rem; color:var(--ink-2); line-height:1.5; }
+.fit li b{ flex:none; font-family:var(--mono); font-size:.75rem; }
+.yes b{ color:var(--ok); } .no b{ color:#A3231F; }
+.tw{ overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+table.cmp{ border-collapse:collapse; width:100%; min-width:880px; font-size:.8438rem; }
+table.cmp th,table.cmp td{ padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+table.cmp thead th{ font-family:var(--mono); font-size:.5938rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); background:var(--stone); }
+table.cmp tbody th{ font-weight:500; }
+table.cmp td{ color:var(--mute); }
+table.cmp .hl{ background:var(--accent-soft); color:var(--ink); font-weight:600; }
+
+/* footer */
+.foot{ background:var(--ink); color:var(--bone); padding-block:clamp(44px,5vw,76px) 26px; margin-top:clamp(40px,5vw,84px); }
+.foot-g{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:clamp(22px,3vw,42px); }
+.foot h4{ font-family:var(--mono); font-size:.5938rem; letter-spacing:.16em; text-transform:uppercase; color:#8F8B80; margin-bottom:13px; }
+.foot a{ color:rgba(247,246,243,.76); text-decoration:none; font-size:.9063rem; display:block; padding-block:4px; }
+.foot a:hover{ color:#fff; }
+.foot-n{ font-family:var(--disp); font-size:1.5rem; font-weight:800; letter-spacing:-.03em; margin-bottom:10px; }
+.foot-bar{ margin-top:clamp(28px,3.5vw,48px); padding-top:20px; border-top:1px solid rgba(247,246,243,.15);
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-size:.8125rem; color:rgba(247,246,243,.52); }
+
+.rev{ opacity:0; transform:translateY(18px); transition:opacity .6s var(--e), transform .6s var(--e); }
+.rev.in{ opacity:1; transform:none; }
+
+@media (max-width:1000px){
+  .nlinks,.dd{ display:none; } .burg{ display:block; }
+  .nlinks.mob{ display:flex; position:absolute; top:var(--navh); left:0; right:0; flex-direction:column;
+    background:var(--card); border-bottom:1px solid var(--line); padding:10px; box-shadow:0 16px 30px rgba(17,17,16,.1); }
+  .nlinks.mob a{ padding:12px 14px; }
+  .band-in,.g2{ grid-template-columns:1fr; } .band:nth-of-type(even) .band-in{ direction:ltr; }
+  .meta3,.g3{ grid-template-columns:1fr; }
+  .rig{ grid-template-columns:1fr; justify-items:center; }
+  .iph{ margin-top:8px; }
+  .foot-g{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:620px){ .foot-g{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .rev{ opacity:1; transform:none; }
+}
+</style>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#/">Tolulope <em>Pedro</em></a>
+    <nav class="nlinks" id="nl"></nav>
+    <div class="dd" id="dd"><button type="button">Platforms ▾</button><div class="ddm" id="ddm"></div></div>
+    <a class="btn b-fill b-sm" href="#/contact">Work with me</a>
+    <button class="burg" id="burg" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <p class="foot-n">Tolulope Pedro</p>
+        <p style="color:rgba(247,246,243,.6);font-size:.9375rem;max-width:32ch">Instructional Designer &amp; Course Strategist. Scenario-based learning, 3D simulations and branching courses that hold up under scrutiny.</p>
+      </div>
+      <div><h4>Work</h4><a href="#/work/flip">Buy Right</a><a href="#/work/nourish">Protein First Kitchen</a><a href="#/work/lead">The Climb</a><a href="#/work">All projects</a></div>
+      <div><h4>Platforms</h4><div id="fp"></div></div>
+      <div><h4>Contact</h4><a href="mailto:amrinopedro4399@gmail.com">amrinopedro4399@gmail.com</a><a href="#/contact">Start a project</a>
+        <p style="color:rgba(247,246,243,.6);font-size:.9063rem;margin-top:7px">Lagos, Nigeria<br>US · UK · EU · WAT hours</p></div>
+    </div>
+    <div class="foot-bar"><span>© 2026 Tolulope Pedro</span><span>Concept projects are labelled as such throughout · property and business figures shown in course work are industry conventions used for illustration, not financial, legal or tax advice</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+   PASTE EMBED CODES HERE — full <iframe> or script, in backticks.
+   Empty slots render a labelled placeholder instead of breaking.
+   ========================================================= */
+var EMBEDS = {
+  'booking':      { code:`<div class="cal-fb">`+
+      `<b>Book a 60-minute consultation</b>`+
+      `<small>The calendar opens on Calendly, in a new tab. Pick any slot that suits you — no deposit, and no form to fill in before the call.</small>`+
+      `<a class="btn b-fill" href="https://calendly.com/pedrotolulope/60-mins-consultation" target="_blank" rel="noopener">See available times ↗</a>`+
+      `</div>`, r:'cal', t:'Booking calendar', n:'Calendly.' }
+};
+
+var PROJ = [
+  { id:'flip', code:'FLIP-101', name:'Buy Right', tag:'Property selection standards for a first flip',
+    accent:'#C2306B', soft:'#FBECF2', platform:'kajabi', platformName:'Kajabi',
+    client:'F.L.I.P — Females Leveraging Investment Properties',
+    toolkit:[['Articulate Storyline 360','The branching engine. One week, one house, seven decisions — every choice carries its own consequence rather than resetting at the next slide.'],
+      ['HTML5 and JavaScript','Custom triggers for the logic Storyline cannot do natively: the numbers compound from slide 9 through to slide 18 instead of starting over each time.'],
+      ['Figma','Storyboard and interface. Every screen was argued on paper, with the reasoning attached, before anything was built.'],
+      ['Canva','The take-away resources — the ebooks and journals that go home with the learner and outlive the course.']],
+    caps:{3:['Action Map','Using Cathy Moore’s action map model, I set the central goal first and then built out the key behaviours required to reach it. For brevity I designed the eLearning only around the highest-leverage sub-actions, on the understanding that if learners master those, the overall objective is far more likely to be achieved. The map runs problem to behaviours to design response to results, and one property — 1428 Marsh Lane — carries through all of it.']},
+    hook:'Most first-time flippers don’t lose money on the renovation. They lose it on the day they made the offer.',
+    sum:'A 30-minute branching story: one week, one house, seven decisions. First-time flippers learn to say no with numbers — before a beautiful kitchen gets a vote.',
+    audience:'Women 30–55 buying their first or second investment property. Self-paced, in the evening, on a laptop or phone. Smart, busy, new to the numbers. No prior experience assumed — and no patience for fluff.',
+    resp:['Needs analysis','Action mapping','Storyboarding','Visual design','Development','Email campaign','Sales funnel automation','Resource design — ebooks and journals','Accessibility'],
+    tools:['Articulate Storyline 360','HTML5 and JavaScript custom triggers','WebGL 360° room','SCORM 1.2','Lora + Inter','Figma','Canva'],
+    spec:[['Slides','26'],['Runtime','≈30 min'],['Level','Beginner'],['Narration','None'],['Practice','7 decisions + 6 activities'],['Tracking','SCORM 1.2 · 80%'],['Access','WCAG 2.1 AA']],
+    problem:'The community members of F.L.I.P — Females Leveraging Investment Properties — could recite the 70% rule discussed during a live session and still offer an inadequate asking price when it came to real deals. Through research and observation we noticed that members often fail to include costs in their quotations, that emotion overrides arithmetic, and that there is no written standard to fall back on when a seller applies pressure. I noticed a confidence gap, not a knowledge gap.',
+    goal:'My client’s goal was simple: teach her community members to cut their first-deal overpayment, and to apply a written property-selection standard before making any offer. Most importantly, to inculcate the principle that success is a behaviour in the business, not a completion rate.',
+    promise:'She leaves with her own standard, in her own words — seven buy-box criteria and a profit floor she sets herself, printed back as a one-page checklist she takes to the next viewing.',
+    stance:'A story, not a slideshow. She lives one week of a real deal — agent texts, a deadline, an inspection report, a counter-offer. Every choice branches to its own consequence, wrong turns can be rewound, and the ending is the one her choices earned.',
+    mapline:'We didn’t start with content. We started with what she has to do differently.',
+    mapnote:'Every slide earns its place on the action map. If a fact didn’t support a decision, it went to the Resources tab.',
+    journeyline:'Teach a tool, then test it under pressure, in the story.',
+    interline:'Seven decisions. Nothing to sit through.',
+    brandline:'Glitter in the logo. Discipline in the layout.',
+    decisions:[
+      ['One property, all the way through.','1428 Marsh Lane — ARV $260,000, repairs $48,000, asking $185,000, MAO $134,000. The numbers compound from slide 9 to slide 18 instead of resetting. Slide 13 shows the same house at +$39,250 and at −$15,300 with one number changed.'],
+      ['The learner writes the standard, not the designer.','Her seven criteria and her profit floor are captured as variables and printed back on slide 19 as her own written procedure. That is the retention mechanism — she leaves with a document she wrote.'],
+      ['Colour is never the only signal.','Every right/wrong state pairs colour with a tick, a cross or a word. Rose on cream measures 5.2:1; body text 15:1. Every drag-and-drop has a click and keyboard path.']],
+    measure:['Inside the course — 10 or better out of 12 on first choices; rewinds teach but don’t score','Inside the course — share of learners who set a profit floor at or above $25,000 and keep it','In the business, 90 days — share of members submitting a written deal analysis before any offer','In the business, 90 days — average offer as a percentage of that property’s calculated MAO'],
+    honest:'',
+    flipRepo:'FLIP', repo:'FLIP', shots:{ desk:4, mob:3 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'nourish', code:'NOURISH-301', name:'Protein First Kitchen', tag:'Protect your muscle on a GLP-1, one meal at a time',
+    accent:'#2F672B', soft:'#E9F1E8', platform:'articulate', platformName:'Articulate 360',
+    client:'Allison Harrell, RDN, Certified Culinary Medicine Specialist',
+    hook:'Appetite halves. Protein doesn’t get a vote unless you plan for it.',
+    sum:'A 3D cooking game for women on — or considering — a GLP-1. Allison coaches; the learner cooks three real meals in a browser kitchen, watching protein, fiber and fullness meters fill as each ingredient lands.',
+    audience:'Women on or considering a GLP-1, many in perimenopause, where appetite has dropped sharply and lean mass is at risk. Represented in the course by Dana: 52, perimenopausal, 70 kg.',
+    resp:['Needs analysis','Goal definition','AIDA structure','3D build','Accessibility','SCORM packaging','Source research'],
+    tools:['Three.js r187','Storyline-style player','SCORM 1.2','Cardo + PT Serif + Inter'],
+    spec:[['Screens','27'],['Runtime','≈40 min'],['Engine','Three.js r187'],['Structure','AIDA'],['Pass','7/9 stars + 4/5'],['Tracking','SCORM 1.2']],
+    problem:'Weight comes off on a GLP-1 and roughly a quarter to 40% of it is lean mass. People know they should eat protein. What they cannot do is build a meal hitting about 30 g protein and 8 g fiber inside an appetite that has halved. That is a skill gap, so the course is a kitchen rather than a lecture.',
+    goal:'By the end, learners can explain why muscle is at risk on a GLP-1 and cook meals that protect it — spreading protein across the day and reading labels per serving.',
+    promise:'Three meals cooked, a first-week plan written, and a kitchen card they keep.',
+    stance:'AIDA shapes the sequence but learners never see the labels. They see Wake-up call, Why it matters, Picture it, Cook it, Make it yours.',
+    mapline:'Work back from the goal, not forward from the food pyramid.',
+    mapnote:'Four behaviours, each one cookable: explain the risk, build to 30 g and 8 g, fit it to a smaller appetite protein-first, spread it across the day.',
+    journeyline:'Twenty-seven screens, five chapters, three meals.',
+    interline:'Brief, pick, cook, plate, taste. Three times, with the cap tightening.',
+    brandline:'Forest, sage and a lemon that always carries black text.',
+    decisions:[
+      ['The kitchen is built in code, not imported.','Three.js r187, with every ingredient modelled rather than photographed. It costs nothing to re-light, re-colour or re-plate, and nothing in it looks borrowed.'],
+      ['Stars reward the behaviour, not the score.','Each meal awards stars on three conditions: protein ≥ 28 g, fiber ≥ 7 g, and staying under the appetite cap with protein eaten first. The caps tighten across the three meals — 2.5, 3, then 2.25 cups.'],
+      ['Accessibility was designed in, not retrofitted.','A full 2D kitchen for anyone who cannot or will not use the 3D one, a keyboard path for every 3D action, and a sound toggle. Status stays "incomplete" until they pass rather than failing them on exit.']],
+    measure:['Accessibility result against WCAG 2.1 AA','Stars earned per meal on first attempt','Knowledge-check pass rate at 4 of 5','Whether the first-week plan is completed, not just viewed'],
+    honest:'Claims are sourced to the STEP 1 body-composition substudy, reviews reporting lean mass at roughly 25–40% of weight lost, Menzies et al. 2026, and the 2025 ACLM/ASN/OMA/TOS advisory. Allison has not yet signed off the ingredient values or the v2 claims, so nothing here is final.',
+    flipRepo:'Nourish-my-new-life', repo:'Nourish-my-new-life', shots:{ desk:2, mob:2 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'lead', code:'LEAD-201', name:'The Climb', tag:'Cleared for Altitude — the 5 Levels of Leadership',
+    accent:'#B8860B', soft:'#FBF1DC', platform:'teachable', platformName:'Teachable',
+    client:'Dr. Dwight Shawrod Riddick II · CMI Max Potential Coaching & Speaking Academy',
+    caps:{3:['Action Map','We didn’t start with the framework. We started with the moments new leaders get wrong. Each of Maxwell’s five altitudes — Position, Permission, Production, People Development, Pinnacle — teaches one behaviour and then tests it in a branching moment where the tempting choice is a real one: the first huddle and the Title-or-Trust sort, the listening tour and 11:48 p.m., the numbers meeting and the scoreboard, the spotlight and the equipping sequence, and six months later, where the successor only unlocks if the learner actually developed them. Theory sits in a 60-second briefing; everything else is practice. One crew carries the whole course — Lena, Marcus, Priya, Sam and Dee — each introduced on slide 5, tested once, and reflected back in an epilogue shaped by the learner’s choices.']},
+    hook:'Every choice is remembered, and the last one only works if the earlier ones were right.',
+    sum:'A 25-minute branching flight: one new team lead, five crew members, five decisions. Maxwell’s 5 Levels of Leadership, flown rather than explained.',
+    audience:'Emerging leaders working through the 5 Levels, in either a company or a school — a runway variable switches the whole context at the start.',
+    resp:['Instructional design','Branching architecture','Variable and flag design','Visual system','SCORM packaging','Testing'],
+    tools:['Storyline-style branching build','HTML5 and JavaScript','Custom SVG environments','SCORM 1.2','Montserrat + Inter'],
+    spec:[['Slides','26'],['Runtime','≈25 min'],['Decisions','5, with rewind'],['Endings','3'],['Pass','80% · 12 of 14'],['Tracking','SCORM 1.2']],
+    problem:'Leadership models are easy to agree with and hard to act on. A learner can name all five levels and still manage entirely from positional authority. Explaining the model again changes nothing.',
+    goal:'Make the learner live with the consequences of skipping a level, so the model becomes a set of decisions rather than a diagram.',
+    promise:'A printable Flight Plan, a certificate, and a results screen that compares their self-rating against the altitude they actually reached.',
+    stance:'Crew flags carry between scenes. The Level 5 decision only unlocks a successor the learner developed earlier. If they didn’t invest in people at Level 4, that door is closed, and good intentions at the end do not reopen it.',
+    mapline:'Five decisions that separate positional authority from earned influence.',
+    mapnote:'Each decision maps to one level, and each carries a flag the later scenes read.',
+    journeyline:'Twenty-six slides, five activities, three endings.',
+    interline:'Five decisions, each with a rewind. The ending is the one they earned.',
+    brandline:'Navy and runway gold, with every sky generated in SVG.',
+    decisions:[
+      ['No shortcuts.','Every visual asset was created specifically for the course. Custom SVG environments delivered a distinctive look while remaining lightweight, scalable and fully aligned with the client’s brand — no stock photography anywhere, and nothing that looks borrowed on a course carrying a real person’s face and name.'],
+      ['Consistency over volume.','Several character poses were intentionally removed when they failed to match the established likeness — Dr. Riddick’s, since he is the on-screen coach. The surviving poses all come from one sheet, so he looks like himself throughout. Maintaining a believable and consistent visual identity was more important than increasing the asset count.'],
+      ['A meaningful payoff.','The entire course was engineered around the final assessment experience. Learner actions were tracked from the beginning, allowing the results screen to provide a personalised reflection — their self-rating against the altitude they actually reached — that tied the entire journey together.']],
+    measure:['Which of the three endings learners reach, and from which path','Gap between self-rating and achieved altitude','Score against the 12-of-14 pass mark','Whether the Flight Plan is printed'],
+    honest:'A concept project built with Dr. Riddick as the on-screen coach. Four full playthroughs — best, rewind, mixed and bottom path — covered every ending, the locked cards, scoring and SCORM with no console errors, and were re-run after v2.',
+    flipRepo:'LEAD', repo:'LEAD', shots:{ desk:4, mob:4 }, vb:[1,3,4,5,6,7,8] }
+,
+
+  { id:'lash', code:'LASH-501', name:'The Lash Blueprint', tag:'Everything they don\u2019t teach you before your first paying client',
+    accent:'#8C6A1F', soft:'#F5EEE0', platform:'thinkific', platformName:'Thinkific',
+    client:'JAECLO Lash & Hair Studio, Houston TX \u00b7 a studio created for this project',
+    caps:{3:['Action Map','Nine on-the-job actions, each paired with the practice that tests it — the hygrometer hotspot, the reuse-or-toss sort, the state licence check, the $60 menu, the no-show scenario, the caption fix. Six of the barriers I found were environmental, so they went back to the studio as fixes rather than becoming slides: you cannot train someone out of a room that is too humid. The goal on one line was zero preventable reactions, a licence on the wall, and a full book at a price that pays.']},
+    hook:'Zero preventable reactions, a licence on the wall, and a full book at a price that pays.',
+    sum:'A 60-minute hub course for new lash techs. Six pieces in any order, six scenarios with real consequences, and a blueprint the learner writes for their own state and their own prices.',
+    audience:'A newly trained lash tech in the US, about to take paying clients. Working alone, learning from Instagram, and about to make the expensive mistakes nobody warned them about \u2014 the wrong glue, the wrong price, the wrong licence.',
+    resp:['Needs analysis','Action mapping','Scenario writing','Visual design','Development','Accessibility','Regulatory research'],
+    tools:['Storyline-style player','Merrill\u2019s First Principles','SCORM 1.2','Instrument Serif + DM Sans','Unsplash interiors'],
+    spec:[['Screens','34'],['Runtime','\u224860 min'],['Structure','Hub \u00b7 6 pieces'],['Scenarios','6'],['Pass','6 pieces + 70 pts + 6/8'],['Tracking','SCORM 1.2']],
+    problem:'New lash techs do not fail because they cannot apply a lash. They fail on the business around it \u2014 skipping a patch test, trusting \u201cFDA approved\u201d on a glue bottle, buying a $99 certificate that is not a licence, pricing at $60 because Instagram said so, and losing money to no-shows. Every one of those is a decision, not a fact.',
+    goal:'Zero preventable reactions, a valid licence for the learner\u2019s own state, and a book of clients at a price that actually covers product and time.',
+    promise:'A personal Lash Blueprint: their state\u2019s licence rule, three written policies, a first marketing move and an if\u2013then safety rule \u2014 filled in live as they answer, and downloadable once all four are complete.',
+    stance:'Six pieces, taken in any order. The hub does not lock a path because a new tech\u2019s questions do not arrive in a tidy sequence \u2014 but nothing closes until every piece is done.',
+    mapline:'Nine on-the-job actions, each with realistic practice.',
+    mapnote:'Six barriers are environmental and went to the studio as fixes rather than slides. Only the actions a learner can take became screens.',
+    journeyline:'Welcome, then six pieces, then Opening Day.',
+    interline:'Six scenarios where the wrong answer costs something.',
+    brandline:'Wood, brown, white and gold \u2014 frosted glass over photoreal interiors.',
+    decisions:[
+      ['The learner picks the order.','A new tech\u2019s questions arrive in whatever order the panic does. The hub opens all six pieces at once and gates only the ending \u2014 structure where it matters, freedom where it does not.'],
+      ['The blueprint fills in as they answer.','Slide 32 shows a live preview card building itself from their four inputs, with the price carried through from the pricing piece. The download unlocks at four of four, so the artefact is earned rather than handed over.'],
+      ['Failing is recoverable without restarting.','The results screen lists only what is still missing and offers Replay on each wrong call, where the new answer replaces the old score. Tested: 25 points to 81 and a pass, without retaking the whole course.']],
+    measure:['Share of learners who complete all six pieces rather than cherry-picking','Blueprint points against the 70-point floor','First-attempt accuracy on the six scenarios','Whether the Lash Blueprint is actually downloaded'],
+    honest:'',
+    flipRepo:'The-Lash-Blueprint', repo:'The-Lash-Blueprint', shots:{ desk:4, mob:4 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'shift', code:'SHIFT-401', name:'Mind First, Body Follows', tag:'The nine shifts, walked through one real week',
+    accent:'#1B4FC4', soft:'#E7EDFB', platform:'gohighlevel', platformName:'GoHighLevel',
+    client:'Deekron Krikorian, MBA \u00b7 The InPowered Body',
+    hook:'The plan was never the problem. The thinking that survives a bad Monday is.',
+    sum:'A 55-minute course that walks Monica through one week of her actual life \u2014 kitchen, gym, trail, hotel room \u2014 making the decisions that decide whether a restart holds.',
+    audience:'For men and women who have started weight-loss programmes countless times, and are now looking for a healthy, consistent programme that they can actually stay with.',
+    resp:['Instructional design','AIDA structure','3D room generation','Scoring architecture','SCORM packaging','Testing'],
+    tools:['Three.js procedural rooms','Storyline-style player','SCORM 1.2','GTAO, bloom and SSAA rendering'],
+    spec:[['Screens','32'],['Runtime','\u224855 min'],['Rooms','4 + hub'],['Activities','12'],['Pass','4 badges + 70 + 4/5'],['Tracking','SCORM 1.2']],
+    problem:'Monica does not need another meal plan. She has had several. What breaks a restart is the thinking on the bad day \u2014 all-or-nothing after one missed session, the hotel room with no gym, the evening where the easiest thing wins. Information has never once fixed that.',
+    goal:'Four badges earned across four real situations, and a 30-day plan Monica writes for the week she actually has rather than the one she wishes for.',
+    promise:'A Shift Check, a personal 30-day plan to download, and a certificate \u2014 earned across the kitchen, the gym, the trail and a hotel room.',
+    stance:'AIDA is the design layer; learners see four chapters and a house they walk through. Each room is a day in Monica\u2019s week, and the hub lights up as each badge is earned.',
+    mapline:'Work back from the Monday that usually ends it.',
+    mapnote:'Twelve activities, each attached to a decision that happens somewhere real \u2014 not to a topic.',
+    journeyline:'The Monday Restart, Mind First, Walk Through Your Week, Make It Yours.',
+    interline:'Four rooms in any order. A badge in each.',
+    brandline:'Procedural rooms, rendered as stills \u2014 no stock photography anywhere.',
+    decisions:[
+      ['The rooms are generated, not photographed.','Thirteen plates built as procedural Three.js scenes with ambient occlusion, bloom and anti-aliasing, then rendered to stills. Image hosts are blocked from the build environment and there was no generation budget, so the constraint produced a consistent world instead of a mismatched stock set.'],
+      ['Momentum, not completion.','One hundred points across twelve activities, and a pass needs all four badges, 70 points and 4 of 5 on the Shift Check. Status stays incomplete until they pass, and only marks failed on exit after a genuine attempt.']],
+    measure:['Badges earned per learner across the four rooms','Momentum score against the 70-point floor','Shift Check accuracy at 4 of 5','Whether the 30-day plan is downloaded and, ideally, still in use at week four'],
+    honest:'Monica is a persona, the 12-week numbers are illustrative, and Deekron has not yet signed off the nine shift names, the bio, the voice-over script or the disclaimer. The exact brand hex and a vector logo are still outstanding, so the blue used here is taken from the supplied logo strip rather than a brand guide.',
+    flipRepo:'An-Inpowered-body-SHIFT', repo:'An-Inpowered-body-SHIFT', shots:{ desk:4, mob:4 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'prime', code:'PRIME-601', name:'Road Ready', tag:'Carrier operations and compliance, taught in a 3D yard',
+    accent:'#0A2A5E', soft:'#E8F0FE', platform:'articulate', platformName:'Articulate 360',
+    variant:'Articulate Storyline', client:'Primeworldinsurance · US, FMCSA / 49 CFR',
+    hook:'The three things that put new carriers out of business are the driving, the filings and the hours.',
+    sum:'Thirty-two screens taught as decisions in a 3D yard, with an instructor who reacts to what you actually do — and consequences that follow you to the roadside inspection.',
+    audience:'New carriers and drivers operating in the United States under FMCSA rules, in their first eighteen months, inside the new-entrant monitoring period and facing an audit within twelve.',
+    resp:['Needs analysis','Action mapping','3D set and sim build','Exam architecture','Regulatory research','SCORM packaging','Accessibility'],
+    tools:['Articulate Storyline style','Three.js r187','SCORM 1.2, mastery 70','Public Sans + Source Sans 3'],
+    spec:[['Screens','32'],['Parts','3 + exam'],['Sims','8'],['Exam bank','41 questions'],['Pass','21/30, two attempts'],['Tracking','SCORM 1.2']],
+    problem:'New carriers rarely fail at driving. They fail at the walkaround they shortcut, the filing they missed and the hours they logged wrong — and all three only surface at a roadside inspection or a new-entrant audit, when it is expensive. None of that is taught usefully as a list of regulations.',
+    goal:'A driver who can run a defensible pre-trip, keep the filings current, and understand why the hours rules exist — before an inspector is the one explaining it.',
+    promise:'A completion certificate with a verification code, earned only on a clean run — and it states plainly that it is not a CDL, a permit or an ELDT credential.',
+    stance:'An instructor who reacts rather than narrates. Ray Holloway, 22 years hauling dry bulk, now a fleet safety director — ten poses, each framed as a portrait card rather than cut out.',
+    mapline:'Three parts, because three things end new carriers.',
+    mapnote:'Drive it, insure it, stay legal. Every sim attaches to an action an inspector can check.',
+    journeyline:'Welcome, then drive it, insure it, stay legal, then the exam.',
+    interline:'Eight sims, each with a keyboard path and a 2D twin.',
+    brandline:'Fleet blue, chosen for contrast after the first palette failed it.',
+    decisions:[
+      ['Consequences carry forward, across parts.','Miss the glad-hand leak and the leak test fails later. Missed defects reappear on the roadside report on screen 29. Call an out-of-service defect safe and a pre-trip flag holds the certificate until a clean re-run — which is exactly how it works on the road.'],
+      ['The exam draws from a bank, and every miss is addressable.','Forty-one questions, ten per part per attempt, six scenario and four recall. Two attempts, best score counts, and each miss links back to the screen that taught it rather than leaving the learner to hunt.'],
+      ['The whole palette and type set were replaced for legibility.','v1.0 used navy with safety orange; orange buttons with white text failed contrast, so the action blue now measures 6.7:1. Barlow Condensed and JetBrains Mono went too — condensed headlines and monospace readouts were simply hard to read for this audience.']],
+    measure:['Pre-trip flags raised per learner, and how many clear on re-run','Walkaround defects found on first attempt','Exam score against the 21/30 pass mark, first attempt versus second','Which screens the Revisit links are actually used from'],
+    honest:'Primeworldinsurance’s Training Provider Registry status is unconfirmed, so the certificate is a course-completion certificate and says in plain words that it is not a CDL, permit or ELDT credential. Regulatory content was verified in November 2026 — Motus launched 14 May 2026 with URS sunset, Clearinghouse II downgrades have applied since 18 Nov 2024, and electronic medical certification since 23 Jun 2025. The 2027 HOS pilots are taught as pilots. This content needs a review cycle; it will date within a year.',
+    flipRepo:'Prime-Insurance-Certified', repo:'Prime-Insurance-Certified', shots:{ desk:2, mob:2 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'austr', code:'Austr-literacy', name:'Tash and the Shell', tag:'A Year 1 Direct Instruction literacy lesson for the whiteboard',
+    accent:'#7C5CFF', soft:'#EFEAFF', platform:'podia', platformName:'Podia',
+    client:'Saltbush Literacy · a provider created for this project',
+    hook:'Two letters, one sound — taught the same way, in the same words, every single lesson.',
+    sum:'A 26-screen, 35-minute teacher-led lesson on “sh” for the interactive whiteboard, with a scripted teacher drawer, a full 3D cast and recorded audio for every line.',
+    audience:'A Year 1 classroom at the board, mixed ability, taught by a teacher following a scripted Direct Instruction programme — and the teacher themselves, who needs the exact wording, the expected student response and the correction, on screen and out of the children’s sight.',
+    resp:['Instructional design','Scripted DI routine','Character art direction','Audio direction','Curriculum alignment','SCORM packaging'],
+    tools:['Direct Instruction routine','ElevenLabs audio (36 clips)','SCORM 1.2','Fredoka + Andika','3D character art'],
+    spec:[['Screens','26'],['Runtime','\u224835 min'],['Routine','10 parts'],['Audio clips','36'],['Curriculum','AC9E1LY11, LY04'],['Tracking','SCORM 1.2']],
+    problem:'Direct Instruction only works if every teacher says the same words, gives the same signal and makes the same correction. Hand a teacher a slide deck and they improvise — not from carelessness, but because nothing on the slide tells them what to say when a child answers wrongly.',
+    goal:'A lesson any teacher in the programme can deliver faithfully on first read, with the script where they can see it and the children cannot.',
+    promise:'Ten parts, start to finish: warm-up, hear it, meet sh, chant, write it, read words, print, word of the day, a five-page decodable story, and a check.',
+    stance:'I do, we do, you do — the teacher models, the class joins, then the children answer on the signal and come to the board.',
+    secA:'The cast',
+    caps:{ 3:['Meet the cast','Tash the reader, Shep the hermit crab who has grown out of his shell, and Kip the kookaburra who signals My turn and Your turn. Twenty poses, each a separate transparent image named by character and pose, so a new pose drops in without touching the lesson code.'],
+           5:['The learning arc','I do, we do, you do — what the teacher models, what the class does together, and what the children do alone on the signal.'] },
+    mapline:'Twenty poses, three characters, one consistent style.',
+    mapnote:'Shep has grown out of his shell, which is both the story and the reason a six-year-old understands why things stop fitting.',
+    journeyline:'I do, we do, you do.',
+    interline:'Eight things children actually do at the board.',
+    brandline:'Rainbow Reef — built for children, not for the brand guide.',
+    measure:['First-try accuracy on Shell sort and Build a word, which is what goes to the LMS','Whether teachers open the script drawer, and on which screens','Children reading the five decodable pages unaided','Carry-over: sh words read correctly in the next lesson'],
+    honest:'Saltbush Literacy is a provider created for this project. The audio is ElevenLabs on a free plan, credited in Resources and in the documentation, licensed non-commercially with attribution — about 4,600 credits of 10,000. Two things still need confirming before classroom use: the state handwriting style, and the Oxford Wordlist frequencies against the licensed data.',
+    flipRepo:'Saltbrush-literacy-programme-for-children', repo:'Saltbrush-literacy-programme-for-children', shots:{ desk:4, mob:3 }, vb:[1,3,4,5,6,7,8] },
+
+  { id:'dfv', code:'Behind the Front Door', name:'Behind the Front Door', tag:'Understanding domestic and family violence',
+    accent:'#1D4F91', soft:'#E8EFF8', platform:'moodle', platformName:'Moodle', repo:'Behind-the-front-door-DFV-',
+    client:'Kova Learning — a fictional brand — Australia',
+    hook:'What goes on behind closed doors doesn’t have to stay there.',
+    sum:'A mobile-first, Rise-style course for Australian adults: recognise domestic and family violence including coercive control, understand what it does to children, respond safely to a disclosure, and know where to send someone for help.',
+    audience:'Australian adults, not specialists. Someone who suspects a friend, a neighbour or a colleague is being hurt and does not know what to say or who to call — likely reading on a phone, possibly on a shared device.',
+    resp:['Instructional design','Trauma-informed design','Content research and fact-checking','Interactive tool design','Assessment design','SCORM packaging','Accessibility'],
+    tools:['Rise-style single-file build','SCORM 1.2, mastery 80','Sora + Inter, inlined','Original SVG illustration'],
+    spec:[['Modules','7'],['Lessons','21 + Start here'],['Runtime','≈3.5 hrs'],['Downloads','22'],['Final quiz','20 of a 40 bank'],['Pass','80%']],
+    problem:'Most people who could interrupt domestic and family violence are not professionals. They are a sister, a manager, a neighbour. They sense something is wrong and freeze, because nobody teaches them what to actually say — and because the wrong response can leave a person less safe, not more.',
+    goal:'Four capabilities: recognise it including coercive control, understand what it does to children, respond safely to a disclosure, and know exactly where to point someone next.',
+    promise:'Twenty-two printable downloads, a state-by-state lookup for protection orders and coercive control law, a Who can help service finder, and a certificate with a verification code.',
+    stance:'Trauma-informed first, instructional second. The design assumes the learner may be living it, not just learning about it.',
+    galleryTitle:'What the learner sees',
+    galleryNote:'This build has no vision board — the design decisions live in the interface itself, so these are screens from the course.',
+    gallery:[
+      ['assets/dfv-desk-1.jpg','Course home','Seven modules and 21 lessons, with the content note before anything else. Quick exit sits top-right on every screen, and the help bar carries 000, 1800RESPECT and Kids Helpline.'],
+      ['assets/dfv-desk-2.jpg','Inside a lesson','Each lesson opens with an in-a-nutshell summary, then scenarios and sort or flip activities, and closes on a three-question check that gates completion.']
+    ],
+    decisions:[
+      ['Quick exit on every screen, and on the Esc key.','Someone may be taking this on a device the person hurting them can check. A button that leaves immediately is not a nicety — it is the difference between safe and not, which is also why the help numbers are pinned rather than filed under Resources.'],
+      ['Nothing the learner writes is ever saved.','No safety plan is stored, and progress can be cleared from the device. A saved plan on a shared laptop becomes evidence against the person who wrote it.'],
+      ['Responsibility sits with the person using violence.','Victim-survivor-centred language throughout, no graphic detail, and a content note with self-care guidance up front. Those are instructional design decisions, not a style preference.']],
+    measure:['First-attempt pass rate on each lesson’s three-question gate','Final quiz against the 80% mastery mark, and which modules the misses cluster in','Which of the 22 downloads are actually taken','Whether the state lookup and service finder get used — which would suggest intent to act'],
+    honest:'Kova Learning is a fictional brand and this is a portfolio piece, not a published course. Facts were checked on 30 November 2026 against ABS, AIHW, the Australian Child Maltreatment Study, eSafety, Fair Work, DSS, Services Australia, state governments and 1800RESPECT, with sources cited on each lesson and listed under Resources. Law and service details date quickly and would need re-checking before any real release. The video slots for the teaser, host introduction and the coercive-control lesson are not yet filled.',
+    shots:{ desk:2, mob:3 }, vb:[] },
+
+  { id:'bfd', code:'Behind the Front Door — scenario edition', name:'Behind the Front Door', flagship:true,
+    tag:'A branching scenario course on domestic and family violence',
+    accent:'#B8572E', soft:'#FBEDE6', platform:'moodle', platformName:'Moodle',
+    flipRepo:'Behind-closed-doors', repo:'Behind-the-door',
+    client:'Kova Learning — a fictional brand — Australia',
+    hook:'Most people who could help stay silent, because they’re scared of getting it wrong.',
+    sum:'Ninety-six slides, seven scenes and eighteen branching decisions. Every choice opens a consequence and a debrief from Mia, and the final choice decides whether that person ends up in the learner’s circle of support.',
+    audience:'Australian adults who are close to someone being hurt — a sister, a manager, a neighbour. Not specialists, and not people who will be moved by a policy document.',
+    resp:['Instructional design','Branching architecture','Storyboard and scripts','Motion-graphics video','Narration direction','Assessment design','SCORM packaging','Accessibility'],
+    tools:['Storyline-style 1280×720 stage','23 original motion-graphics videos','WebVTT captions','SCORM 1.2, mastery 80'],
+    spec:[['Slides','96'],['Scenes','7'],['Decisions','18'],['Videos','23 original'],['Final quiz','20 of a 40 bank'],['Pass','80%']],
+    problem:'The barrier is not ignorance, it is fear of making things worse. People who can see something is wrong say nothing, because the cost of the wrong sentence feels higher than the cost of silence. You cannot lecture someone out of that. They have to try it, get it wrong somewhere safe, and see what happens next.',
+    goal:'Five things people actually do, practised across eighteen decisions — so that the first time someone says the hard sentence is not the first time they have ever said it.',
+    promise:'A circle of support the learner built by their own choices, a certificate, and the state-by-state knowledge of what protection actually exists where they live.',
+    stance:'Every choice has a consequence layer and a debrief from Mia. Learners can rewind — the first choice scores, but the last one decides the outcome.',
+    mapline:'Five things people do, practised in eighteen decisions.',
+    mapnote:'The action map works back from the business goal, not from the topic list. Barriers that are environmental rather than instructional were taken out of the course.',
+    journeyline:'Every lesson: video, Mia frames it, do something, decide, check.',
+    interline:'Practice, not page-turning — eighteen decision points across seven scenes.',
+    brandline:'Clean, calm, warm — a front door left ajar.',
+    decTitle:'Three key notes',
+    decisions:[
+      ['The consequence is the teaching, not the feedback box.','Each of the eighteen decisions opens a layer showing what happens next, then Mia debriefs it. Being told you were wrong teaches nothing; watching the conversation go badly and then being shown why teaches the sentence.'],
+      ['Twenty-three videos built as timed HTML, not filmed.','Motion-graphic compositions with captions and transcripts. The first eight are narrated by Mia; the remaining fifteen run as read-along with captions always on, which keeps the whole thing accessible without a studio budget.'],
+      ['Safety constraints were design constraints from slide one.','Quick exit and Esc on every one of the 96 slides, help numbers always visible, no graphic imagery, and safety plans that are blank templates — nothing personal is ever saved.']],
+    measure:['How many of the eighteen decisions are answered correctly first time','Whether learners rewind, and at which decisions — the rewind pattern shows where the thinking breaks','Who ends up in the circle of support, and by which path','Final quiz against the 80% mastery mark, by module'],
+    honest:'Kova Learning is a fictional brand and every character is fictional. Facts were checked against Australian government and specialist sources on 30 November 2026, with the full list in the course Resources tab. General information only, not legal advice — and law and service details date quickly enough that this would need re-checking before any real release.',
+    shots:{ desk:3, mob:3 }, vb:[1,3,4,5,6,7,8] }];
+
+var VBCAP = {
+  1:['Cover','The one-page pitch: client, format, and the promise in a sentence.'],
+  3:['Action Map','Identifies the behaviours that change the business result, so the course teaches only those. Built on Cathy Moore’s method — problem, behaviours, design response, measurement.'],
+  4:['Brand System','Palette with stated roles, type scale, voice rules and imagery direction, with contrast ratios measured rather than assumed.'],
+  5:['Learner Journey','Every module mapped to its slides, runtime and the decision it carries.'],
+  6:['Interaction Map','Describes every slide and the interaction type behind it — decision, reveal, input, hotspots, drag and drop, calculation, checklist.'],
+  7:['Key Screens','Screens from the live build, each labelled with the decision or activity it belongs to.'],
+  8:['Measurement & Build','What would be tracked and how, plus the build inventory and the accessibility commitments.']
+};
+
+var PLATFORMS = [
+  { slug:'kajabi', name:'Kajabi', nav:'Courses, funnels and memberships', cat:'All-in-one course & funnel platform',
+    pos:'',
+    why:'Hosted on Kajabi. The scenario-based eLearning is just the highlight of the entire project. This project entailed building the course in Articulate Storyline, using HTML5 and JavaScript for custom triggers and branching scenarios; building a detailed email campaign; sales funnel automation; and designing the resources — ebooks and journals. The goal was to create an automated system using just one platform, and this was achieved. Now let’s dive into the course.',
+    best:['Courses sold direct to the public','Membership communities','Lead-magnet funnels feeding a calendar'],
+    not:[],
+    caps:[['Course & product builder','expert'],['Funnels & landing pages','expert'],['Email automation','expert'],['Checkout & payment plans','expert'],['Membership & community','expert'],['Liquid theme editing','expert']] },
+  { slug:'thinkific', name:'Thinkific', nav:'Structured delivery and certificates', cat:'Course delivery platform',
+    pos:'',
+    why:'For this particular project I recommended Thinkific to my client, because of the flexibility its Power-Ups add on top of the core platform: advanced customisation of course prerequisites, content drip, completion rules, certificates and gamification elements.',
+    best:['Multi-module training with real prerequisites','Certificate-issuing programmes','Free courses used as a credibility asset'],
+    not:['Multi-step sales funnels','Heavy email marketing without an external provider'],
+    caps:[['Curriculum architecture','expert'],['Drip & prerequisites','expert'],['Quizzes & assignments','expert'],['Certificates & tracking','expert'],['Theme customisation','proficient']] },
+  { slug:'teachable', name:'Teachable', nav:'Fast launch, payments handled', cat:'Course delivery platform',
+    pos:'The least to configure of any platform here. Its strength is speed to first sale, with payment and tax handling built in.',
+    why:'This project stood out because it combined simplicity with depth. The client wanted a clean, easy-to-follow course centred on John Maxwell’s teachings while still delivering detailed and engaging content. Through the use of HTML5 and JavaScript on Teachable, we were able to build a customised learning experience that went beyond the platform’s default capabilities.',
+    best:['A first paid course that must launch this month','One-off workshops and cohorts','Selling internationally without setting up tax yourself'],
+    not:['Sophisticated automation','SCORM into a corporate LMS'],
+    caps:[['Curriculum builder','expert'],['Checkout & payouts','expert'],['Coaching products','expert'],['Quizzes & certificates','expert'],['Affiliate setup','expert']] },
+  { slug:'podia', name:'Podia', nav:'Mixed digital products in one place', cat:'All-in-one creator storefront',
+    pos:'',
+        best:['Downloads and ebooks alongside a course','Memberships and small paid communities','People who want to run it themselves afterwards'],
+    not:['Complex automation or branching funnels','SCORM delivery'],
+    caps:[['Digital downloads','expert'],['Course builder','expert'],['Membership & community','proficient'],['Email broadcasts','proficient'],['Live sessions','familiar']] },
+  { slug:'gohighlevel', name:'GoHighLevel', nav:'CRM, pipelines and automation', cat:'CRM, pipeline & automation',
+    pos:'',
+    best:['Losing enquiries between the form and the first call','Booking with reminders and no-show recovery','Email, SMS and missed-call text-back'],
+    not:['Course hosting — pair it with Kajabi or Moodle','Teams who want one simple inbox'],
+    caps:[['Pipeline design','expert'],['Workflow automation','expert'],['Intake forms & funnels','expert'],['Booking automation','expert'],['Reporting dashboards','proficient']] },
+  { slug:'articulate', name:'Articulate 360', nav:'Rise, Storyline and SCORM', cat:'Professional e-learning authoring',
+    pos:'',
+    best:['Accredited CPD and mandatory compliance','Courses that must export as SCORM or xAPI','Scenario training on policy, ethics or regulation'],
+    not:[],
+    caps:[['Rise 360 authoring','expert'],['Scenario & branching','expert'],['Knowledge checks & quizzes','expert'],['SCORM / xAPI export','expert'],['Storyline custom interactions','expert'],['WCAG 2.1 AA builds','expert']] },
+  { slug:'moodle', name:'Moodle', nav:'Self-hosted LMS you own', cat:'Open-source LMS',
+    pos:'',
+    best:['Institutions with data residency requirements','Large learner numbers where per-seat pricing hurts','Full gradebook and competency control'],
+    not:[],
+    caps:[['Course architecture','expert'],['SCORM / xAPI delivery','expert'],['Quiz engine & banks','expert'],['Gradebook & completion','expert'],['Cohorts & roles','expert'],['H5P content','expert'],['PHP','proficient']] }
+];
+
+var CMP = [
+  ['Sell courses directly',['Yes','Yes','Yes','Yes','Partial','No','Possible']],
+  ['Course structure depth',['Good','Excellent','Good','Fair','None','Excellent','Excellent']],
+  ['Sales funnels',['Excellent','Basic','Fair','Good','Excellent','No','No']],
+  ['CRM & pipelines',['Basic','No','No','Basic','Excellent','No','No']],
+  ['Email automation',['Good','Basic','Fair','Good','Excellent','No','Basic']],
+  ['SCORM / xAPI',['No','No','No','No','No','Excellent','Excellent']],
+  ['Certificates',['Yes','Yes','Yes','Yes','No','Yes','Yes']],
+  ['You own the data',['Yes','No','No','Yes','No','Yes','Yes']],
+  ['Best single use',['Sell it','Teach it','Launch it','Bundle it','Convert it','Certify it','Own it']]
+];
+
+/* ---------- helpers ---------- */
+function e(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function P(id){ for(var i=0;i<PROJ.length;i++) if(PROJ[i].id===id) return PROJ[i]; return null; }
+function PL(s){ for(var i=0;i<PLATFORMS.length;i++) if(PLATFORMS[i].slug===s) return PLATFORMS[i]; return null; }
+
+function emb(k){
+  var x=EMBEDS[k]; if(!x) return '';
+  if(x.code && x.code.trim()) return '<div class="emb'+(x.r==='cal'?' emb-cal':'')+'" data-r="'+x.r+'" style="border-style:solid">'+x.code+'</div>';
+  return '<div class="emb" data-r="'+x.r+'"><div class="emb-ph"><b>'+e(x.t)+'</b><small>'+e(x.n)+'</small>'+
+    '<code>EMBEDS["'+e(k)+'"]</code><small>Paste the embed code into that slot and it appears here.</small></div></div>';
+}
+
+function rig(p){
+  var d='',m='',dd='';
+  for(var i=1;i<=p.shots.desk;i++) d+='<img src="assets/'+p.id+'-desk-'+i+'.jpg" alt="'+e(p.name)+' on desktop, screen '+i+'" class="'+(i===1?'on':'')+'">';
+  for(var j=1;j<=p.shots.mob;j++) m+='<img src="assets/'+p.id+'-mob-'+j+'.jpg" alt="'+e(p.name)+' on a phone, screen '+j+'" class="'+(j===1?'on':'')+'">';
+  for(var k=0;k<p.shots.desk;k++) dd+='<i class="'+(k===0?'on':'')+'"></i>';
+  return '<div class="rig" data-rig="'+p.id+'">'+
+    '<div class="mac"><div class="mac-lid"><div class="mac-cam"></div><div class="mac-scr">'+d+'</div></div><div class="mac-foot"></div></div>'+
+    '<div><div class="iph"><div class="iph-isl"></div><div class="iph-scr">'+m+'</div></div><p class="iph-tag">Responsive · 390px</p></div>'+
+  '</div>'+
+  '<div class="rig-cap"><span class="dots">'+dd+'</span><span style="font-size:.8125rem;color:var(--mute)">Optimised for desktop and mobile devices. Real screens from the built course, cycling.</span></div>';
+}
+
+function capOf(p,n){ return (p.caps && p.caps[n]) || VBCAP[n]; }
+function galleryBlock(p){
+  if(!p.gallery || !p.gallery.length) return '';
+  return '<section class="sec"><div class="mid">'+
+    '<p class="lab">From the build</p><h2 class="rev">'+e(p.galleryTitle||'Key screens')+'</h2>'+
+    (p.galleryNote? '<p class="lede rev" style="margin-top:14px">'+e(p.galleryNote)+'</p>' : '')+
+    p.gallery.map(function(g){
+      return '<figure class="art rev"><img src="'+g[0]+'" alt="'+e(p.name)+' '+e(g[1])+'" loading="lazy">'+
+        '<figcaption><b>'+e(g[1])+':</b> '+e(g[2])+'</figcaption></figure>';
+    }).join('')+
+  '</div></section>';
+}
+
+function course(p){
+  var url='embeds/course-'+p.id+'.html';
+  return '<div class="flip rev">'+
+    '<div class="flip-frame course-frame" data-flip>'+
+      '<div class="flip-ph"><b>Loading the course</b>'+
+        '<small>The built course, running here. If it does not appear, open it full screen below.</small>'+
+        '<a class="btn b-line b-sm" href="'+url+'" target="_blank" rel="noopener">Open the course ↗</a></div>'+
+      '<iframe src="'+url+'" title="'+e(p.name)+' \u2014 the built course" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>'+
+    '</div>'+
+    '<div class="flip-cap">'+
+      '<span class="flip-kind">Live course</span>'+
+      '<span class="flip-note">The real build, playable. Best viewed full screen.</span>'+
+      '<a class="flip-out" href="'+url+'" target="_blank" rel="noopener">Open full screen ↗</a>'+
+      (p.repo? '<a class="flip-out" href="https://tolulope-pedro.github.io/'+p.repo+'/" target="_blank" rel="noopener">View it on GitHub Pages ↗</a>' : '')+
+    '</div>'+
+  '</div>';
+}
+
+function flipbook(p){
+  if(!p.flipRepo) return '';
+  var url='embeds/fb-'+p.id+'.html';
+  return '<div class="flip rev">'+
+    '<div class="flip-frame" data-flip>'+
+      '<div class="flip-ph"><b>Loading the flipbook</b>'+
+        '<small>Eight pages, turning. If it does not appear, open it on its own below.</small>'+
+        '<a class="btn b-line b-sm" href="'+url+'" target="_blank" rel="noopener">Open the flipbook ↗</a></div>'+
+      '<iframe src="'+url+'?embed=1" title="'+e(p.name)+' \u2014 vision board flipbook" '+
+      'loading="lazy" allow="fullscreen" allowfullscreen></iframe>'+
+    '</div>'+
+    '<div class="flip-cap">'+
+      '<span class="flip-kind">Flipbook</span>'+
+      '<span class="flip-note">Drag a page to turn it, or use the arrows. Zoom, full screen and sound are in the toolbar.</span>'+
+      '<a class="flip-out" href="'+url+'" target="_blank" rel="noopener">Open in a new tab ↗</a>'+
+    '</div>'+
+  '</div>';
+}
+
+function vbFigs(p){
+  return p.vb.map(function(n){
+    var c=capOf(p,n)||['Page '+n,''];
+    return '<figure class="art rev"><img src="assets/vb/'+p.id+'-'+n+'.jpg" alt="'+e(p.name)+' vision board, '+e(c[0])+'" loading="lazy">'+
+      '<figcaption><b>'+e(c[0])+':</b> '+e(c[1])+'</figcaption></figure>';
+  }).join('');
+}
+
+var TMN = [
+  ['Pedro caught on to the vibe of my style very quickly. Overall her work was very good. It did take longer than expected and there were a few details we had to go back and look at, but I am happy with the end result! Her accountability for outcomes is great!','Tracy Balderach','Client'],
+  ['Tolu is very professional and brings a full team to the project. She definitely cares about doing the best job possible. There was a stretch where communication was delayed. Once she re-engaged, she sent the delivery and it was above average. For someone looking to produce a course, she offers a complete solution.','Deekron K.','Client'],
+  ['I’ve had the pleasure of working with this freelancer for some time now, and I truly enjoy our collaboration. She has been instrumental in bringing my vision to life for an ongoing project, and I’m incredibly grateful for her support. Her patience and keen attention to detail stand out, making the process smooth and enjoyable. I look forward to continuing our partnership and successfully completing many more projects together. I highly recommend her.','Kim B.','Client']
+];
+
+/* ---------- pages ---------- */
+var V={};
+
+V['/'] = function(){
+  var bands = PROJ.filter(function(p){ return !p.flagship; }).map(function(p){
+    return '<section class="band" style="--proj:'+p.accent+';--proj-soft:'+p.soft+'"><div class="wrap band-in">'+
+      '<div class="rev"><p class="band-tag">'+e(p.tag)+'</p><h2>'+e(p.name)+'</h2>'+
+      '<p class="lede">'+e(p.sum)+'</p>'+
+      '<div class="pillrow">'+p.spec.slice(0,4).map(function(s){ return '<span class="pill">'+e(s[0])+' '+e(s[1])+'</span>'; }).join('')+'</div>'+
+      '<div class="btns" style="margin-top:26px"><a class="btn b-fill" href="#/work/'+p.id+'">Read the case study</a>'+
+      '<a class="btn b-line" href="#/platform/'+p.platform+'">Built for '+e(p.platformName)+'</a></div></div>'+
+      '<div class="rev">'+rig(p)+'</div>'+
+    '</div></section>';
+  }).join('');
+
+  var star = PROJ.filter(function(p){ return p.flagship; })[0];
+  var flagship = !star ? '' :
+    '<section class="star" style="--proj:'+star.accent+';--proj-soft:'+star.soft+'">'+
+      '<div class="wrap">'+
+        '<div class="star-head rev">'+
+          '<p class="star-lab"><i></i> Flagship project</p>'+
+          '<h2 class="star-h">'+e(star.name)+'</h2>'+
+          '<p class="star-hook">'+e(star.hook)+'</p>'+
+        '</div>'+
+        '<div class="star-grid">'+
+          '<div class="rev">'+rig(star)+'</div>'+
+          '<div class="rev star-side">'+
+            '<p class="lede" style="color:var(--ink);opacity:.86">'+e(star.sum)+'</p>'+
+            '<dl class="spec" style="margin-top:24px">'+star.spec.map(function(x){ return '<div><dt>'+e(x[0])+'</dt><dd>'+e(x[1])+'</dd></div>'; }).join('')+'</dl>'+
+            '<div class="btns" style="margin-top:26px">'+
+              '<a class="btn b-fill" href="#/work/'+star.id+'">Read the case study</a>'+
+              '<a class="btn b-line" href="embeds/course-'+star.id+'.html" target="_blank" rel="noopener">Open the course ↗</a>'+
+            '</div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+    '</section>';
+
+  return '<section class="sec-s"><div class="wrap hero2">'+
+    '<div>'+
+      '<p class="lab lab-m">Instructional Designer &amp; Course Strategist · Lagos</p>'+
+      '<h1 class="hero-name" style="max-width:15ch">Tolulope Pedro <span>(pen name — Amrino)</span></h1>'+
+      '<p class="lede" style="margin-top:26px;font-size:1.15rem;max-width:52ch">Creative, curious, and collaborative. I design clear, purposeful experiences that engage learners, support cross-functional teams, and connect learning to business goals.</p>'+
+      '<div class="btns" style="margin-top:30px"><a class="btn b-fill" href="#/work">See the work</a><a class="btn b-line" href="#/about">About me</a></div>'+
+    '</div>'+
+    '<div class="port paint" id="paint">'+
+      '<svg class="brush" viewBox="0 0 520 650" fill="none" aria-hidden="true">'+
+        '<path class="bdrift" d="M44 96 C -14 250, 4 430, 78 598" stroke="#1F3BE0" stroke-width="40" opacity=".9"/>'+
+        '<path d="M26 606 C 180 664, 372 646, 506 580" stroke="#D8CFBE" stroke-width="32" opacity=".95"/>'+
+        '<path d="M322 18 C 412 32, 476 66, 508 132" stroke="#111110" stroke-width="11" opacity=".85"/>'+
+      '</svg>'+
+      '<img src="assets/tp-home.jpg" alt="Tolulope Pedro, instructional designer and course strategist">'+
+      '<span class="port-tag">Tolulope Pedro</span></div>'+
+  '</div></section>'+
+  flagship+
+  bands+
+  '<section class="sec"><div class="mid head c rev"><p class="lab">Designer. Collaborator. Problem solver.</p><h2>What I bring to my work</h2>'+
+    '<p class="lede">My expertise spans — but is not limited to — education, legal and other nonprofit settings. I enjoy working with subject-matter experts and cross-functional teams to create learning experiences that are engaging and useful. I genuinely love a challenge.</p></div></section>'+
+  '<section class="sec stone"><div class="mid">'+
+    '<p class="lab">In their words</p><h2 class="rev">What clients say</h2>'+
+    '<div class="tmns rev">'+TMN.map(function(t){ return '<figure class="tmn"><blockquote>'+e(t[0])+'</blockquote><figcaption>'+e(t[1])+'<span>'+e(t[2])+'</span></figcaption></figure>'; }).join('')+'</div>'+
+  '</div></section>';
+};
+
+V['/work'] = function(){
+  return '<section class="sec-s"><div class="mid head c"><p class="lab lab-m">Selected work</p>'+
+    '<h1 style="font-size:clamp(2.2rem,4.4vw,3.6rem)">Nine projects, documented properly</h1>'+
+    '<p class="lede">Action map, storyboard, interaction map, live build and what would be measured. Concept work is labelled as concept work.</p></div></section>'+
+    PROJ.map(function(p){
+      return '<section class="band" style="--proj:'+p.accent+';--proj-soft:'+p.soft+'"><div class="wrap band-in">'+
+        '<div class="rev"><p class="band-tag">'+e(p.code)+'</p><h2>'+e(p.name)+'</h2>'+
+        '<p class="quote" style="margin:18px 0 22px;font-size:clamp(1.1rem,1.7vw,1.42rem)">'+e(p.hook)+'</p>'+
+        '<p class="lede">'+e(p.sum)+'</p>'+
+        '<div class="btns" style="margin-top:24px"><a class="btn b-fill" href="#/work/'+p.id+'">Read the case study</a></div></div>'+
+        '<div class="rev">'+rig(p)+'</div></div></section>';
+    }).join('');
+};
+
+function caseBody(p){
+  return ''+
+  '<section class="sec-s"><div class="wrap rev">'+rig(p)+'</div></section>'+
+
+  '<section class="sec-s stone"><div class="mid">'+
+    '<h2 style="margin-bottom:28px">Project summary</h2>'+
+    '<div class="meta3 rev">'+
+      '<div><h4>Audience</h4><ul><li>'+e(p.audience)+'</li></ul></div>'+
+      '<div><h4>Responsibilities</h4><ul>'+p.resp.map(function(r){return '<li>'+e(r)+'</li>';}).join('')+'</ul></div>'+
+      '<div><h4>Tools used</h4><ul>'+p.tools.map(function(t){return '<li>'+e(t)+'</li>';}).join('')+'</ul></div>'+
+    '</div>'+
+    '<dl class="spec rev" style="margin-top:30px">'+p.spec.map(function(x){ return '<div><dt>'+e(x[0])+'</dt><dd>'+e(x[1])+'</dd></div>'; }).join('')+'</dl>'+
+    '<p style="margin-top:22px;font-size:.9375rem;color:var(--mute)"><b style="color:var(--ink)">Client:</b> '+e(p.client)+'</p>'+
+  '</div></section>'+
+
+  '<section class="sec"><div class="mid">'+
+    '<p class="lab">The problem &amp; solution</p>'+
+    '<p class="quote rev">'+e(p.hook)+'</p>'+
+    '<div class="g2 rev" style="margin-top:34px">'+
+      '<div class="card pad"><h4>The problem identified</h4><p>'+e(p.problem)+'</p></div>'+
+      '<div class="card pad"><h4>The goal</h4><p>'+e(p.goal)+'</p></div>'+
+    '</div>'+
+  '</div></section>'+
+
+  (p.vb && p.vb.length ? (
+  '<section class="sec-s stone"><div class="mid">'+
+    '<p class="lab">'+e(p.secA||'Action map')+'</p><h2 class="rev">'+e(p.mapline)+'</h2>'+
+    '<p class="lede rev" style="margin-top:16px">'+e(p.mapnote)+'</p>'+
+    '<figure class="art rev"><img src="assets/vb/'+p.id+'-3.jpg" alt="'+e(p.name)+' action map" loading="lazy">'+
+    '<figcaption><b>'+e(capOf(p,3)[0])+':</b> '+e(capOf(p,3)[1])+'</figcaption></figure>'+
+  '</div></section>'+
+
+  '<section class="sec"><div class="mid">'+
+    '<p class="lab">Visual storyboard</p><h2 class="rev">'+e(p.journeyline)+'</h2>'+
+    '<figure class="art rev"><img src="assets/vb/'+p.id+'-5.jpg" alt="'+e(p.name)+' learner journey" loading="lazy">'+
+    '<figcaption><b>'+e(capOf(p,5)[0])+':</b> '+e(capOf(p,5)[1])+'</figcaption></figure>'+
+    '<h3 class="rev" style="margin-top:34px">'+e(p.interline)+'</h3>'+
+    '<figure class="art rev"><img src="assets/vb/'+p.id+'-6.jpg" alt="'+e(p.name)+' interaction map" loading="lazy">'+
+    '<figcaption><b>'+e(capOf(p,6)[0])+':</b> '+e(capOf(p,6)[1])+'</figcaption></figure>'+
+  '</div></section>'+
+
+  '<section class="sec-s stone"><div class="mid">'+
+    '<p class="lab">Visual mockups</p><h2 class="rev">'+e(p.brandline)+'</h2>'+
+    '<figure class="art rev"><img src="assets/vb/'+p.id+'-4.jpg" alt="'+e(p.name)+' brand system" loading="lazy">'+
+    '<figcaption><b>'+e(capOf(p,4)[0])+':</b> '+e(capOf(p,4)[1])+'</figcaption></figure>'+
+    '<figure class="art rev"><img src="assets/vb/'+p.id+'-7.jpg" alt="'+e(p.name)+' key screens" loading="lazy">'+
+    '<figcaption><b>'+e(capOf(p,7)[0])+':</b> '+e(capOf(p,7)[1])+'</figcaption></figure>'+
+  '</div></section>'
+  ) : '')+
+
+  '<section class="sec"><div class="mid">'+
+    (p.decisions && p.decisions.length? '<p class="lab">Full development</p><h2 class="rev">'+e(p.decTitle||'Three decisions worth defending')+'</h2>'+
+      '<div class="rev" style="margin-top:30px;display:flex;flex-direction:column;gap:18px">'+
+      p.decisions.map(function(d,i){ return '<div class="card pad"><span class="lab" style="margin:0">0'+(i+1)+'</span><h4>'+e(d[0])+'</h4><p>'+e(d[1])+'</p></div>'; }).join('')+
+      '</div>' : '')+
+    (p.toolkit? '<div class="toolgrid rev">'+p.toolkit.map(function(t){ return '<div><h4>'+e(t[0])+'</h4><p>'+e(t[1])+'</p></div>'; }).join('')+'</div>' : '')+
+    course(p)+
+  '</div></section>'+
+
+  '<section class="sec-s stone"><div class="mid">'+
+    '<p class="lab">Results &amp; takeaways</p><h2 class="rev">What would be measured</h2>'+
+    '<ul class="ul rev" style="margin-top:22px;gap:12px">'+p.measure.map(function(m){ return '<li>'+e(m)+'</li>'; }).join('')+'</ul>'+
+    (p.honest? '<div class="note rev" style="margin-top:26px"><b>Honesty note.</b> '+e(p.honest)+'</div>' : '')+
+  '</div></section>'+
+
+  (p.vb && p.vb.length ? (
+  '<section class="sec"><div class="mid">'+
+    '<p class="lab">The full vision board</p><h2 class="rev">Eight pages, as the client received it</h2>'+
+    vbFigs(p)+
+    flipbook(p)+
+  '</div></section>'
+  ) : galleryBlock(p));
+}
+
+function caseCTA(p){
+  return '<section class="sec-s"><div class="mid head c"><p class="lab">Let’s connect</p>'+
+    '<h2>Want something like this?</h2>'+
+    '<p class="lede">Tell me what people are doing and what should be happening instead. If it isn’t a training problem, I’ll say so.</p>'+
+    '<div class="btns" style="margin-top:8px"><a class="btn b-fill" href="#/contact">Start a project</a><a class="btn b-line" href="#/work">Other projects</a></div>'+
+  '</div></section>';
+}
+
+V['/work/'] = function(id){
+  var p=P(id); if(!p) return V['/work']();
+  return '<div style="--proj:'+p.accent+';--proj-soft:'+p.soft+'">'+
+  '<section class="sec-s"><div class="mid">'+
+    '<a class="btn b-line b-sm" href="#/work">‹ All work</a>'+
+    '<p class="lab" style="margin-top:26px">'+e(p.code)+' · for '+e(p.platformName)+'</p>'+
+    '<h1 style="font-size:clamp(2.1rem,4.2vw,3.5rem)">'+e(p.name)+'</h1>'+
+    '<p class="lede" style="margin-top:20px;font-size:1.14rem">'+e(p.sum)+'</p>'+
+  '</div></section>'+
+  caseBody(p)+caseCTA(p)+'</div>';
+};
+
+V['/about'] = function(){
+  return '<section class="sec-s"><div class="wrap hero2">'+
+    '<div>'+
+      '<p class="lab lab-m">About</p>'+
+      '<h1 style="font-size:clamp(2.1rem,4.2vw,3.4rem);max-width:16ch">Your vision. My board.</h1>'+
+      '<p class="lede" style="margin-top:24px;font-size:1.14rem">Tolulope Pedro — Instructional Designer and Course Strategist, based in Lagos, working across industries and time zones.</p>'+
+      '<p class="lede" style="margin-top:16px">Every project starts as a board — the goal, the behaviours it depends on, and the reason each screen earns its place — agreed with you before anything is built.</p>'+
+      '<div class="btns" style="margin-top:28px"><a class="btn b-fill" href="#/work">See the work</a><a class="btn b-line" href="#/contact">Start a project</a></div>'+
+    '</div>'+
+    '<div class="port"><img src="assets/tp-about.jpg" alt="Tolulope Pedro">'+
+      '<span class="port-tag">Instructional Designer</span></div>'+
+  '</div></section>'+
+  '<section class="sec"><div class="mid">'+
+    '<p class="lab">My process</p><h2 class="rev">An iterative design, and it starts with a question</h2>'+
+    '<p class="lede" style="margin-top:22px">I work to an iterative design process grounded in needs analysis, action mapping, prototyping and feedback. Every project here starts on an action map. If a fact doesn’t support a decision the learner has to make, it goes in the Resources tab — not on a slide.</p>'+
+    '<p class="lede" style="margin-top:16px">Most of what I am hired to fix is not a knowledge gap. People can recite the rule and still freeze when it counts. So I build the practice, not the lecture — and I write down why every screen earned its place.</p>'+
+      '</div></section>'+
+  '<section class="sec stone"><div class="mid">'+
+    '<p class="lab">My background</p><h2 class="rev">A lawyer who never stopped drawing</h2>'+
+    '<p class="lede" style="margin-top:22px">Although I have a degree in Law, I’ve been an artist for as long as I can remember, with an eye for beauty and design. Working independently, I tend to be determined, organised and productive, but I’ll never pass up the opportunity to collaborate with creative and talented professionals on purpose-driven projects.</p>'+
+    '<p class="lede" style="margin-top:16px">Designing eLearning experiences taps into the creativity, strategy and purpose that have always driven my work. I believe decisions must be rooted in data and guided by learning science principles. As an artist and designer, I will always strive to create immersive and impactful experiences that are both beautiful and intuitive.</p>'+
+    '<p class="lede" style="margin-top:16px">I consider strong relationship-building and collaboration, human-centred design that balances learner needs with organisational goals, and practical approaches grounded in project management and analysis to be my strengths. My background as a lawyer is where the close attention to detail, the accountability and the insistence on hard proof come from.</p>'+
+    '<p class="lede" style="margin-top:16px">Beyond work I’m drawn to experiences that keep me learning — travelling, food and culture, quirky museums, reading, and long drives. That same curiosity shapes how I approach design: with curiosity, care, and a desire to make things meaningful.</p>'+
+  '</div></section>'+
+  '<section class="sec"><div class="mid">'+
+    '<p class="lab">Method</p><h2>Five moves, in this order, every time</h2>'+
+    '<div class="rev" style="margin-top:30px;display:flex;flex-direction:column;gap:16px">'+
+    [['Frame the performance problem','What is happening on the job, what it costs, and what would be different if this worked — signed off before anything is designed.','Action mapping'],
+     ['Map behaviour to practice','Every behaviour becomes a decision the learner makes under something like real pressure.','Gagné · adult learning'],
+     ['Storyboard with the rationale attached','Screen by screen, with a note explaining each choice. You approve the thinking before I build it.','Cognitive load'],
+     ['Build, accessibly','Keyboard paths, named hotspots, never colour alone. SCORM tested before handover.','WCAG 2.1 AA'],
+     ['Decide what counts as working','Two levels of measurement, agreed at the start. Neither of them is a completion rate.','Kirkpatrick']]
+     .map(function(m,i){ return '<div class="card pad"><span class="lab" style="margin:0">Move 0'+(i+1)+'</span><h4>'+m[0]+'</h4><p>'+m[1]+'</p><span class="pill" style="align-self:start">'+m[2]+'</span></div>'; }).join('')+
+    '</div></div></section>';
+};
+
+V['/platform/'] = function(slug){
+  var p=PL(slug); if(!p) return V['/']();
+  var names=PLATFORMS.map(function(x){return x.name;}), hi=names.indexOf(p.name);
+  var t='<div class="tw"><table class="cmp"><thead><tr><th></th>'+names.map(function(n,i){return '<th class="'+(i===hi?'hl':'')+'">'+e(n)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    CMP.map(function(r){ return '<tr><th>'+e(r[0])+'</th>'+r[1].map(function(v,i){ return '<td class="'+(i===hi?'hl':'')+'">'+e(v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+  var rel=PROJ.filter(function(x){ return x.platform===slug; });
+  return '<section class="sec-s"><div class="mid">'+
+    '<p class="lab lab-m">'+e(p.cat)+'</p><h1 style="font-size:clamp(2rem,4vw,3.2rem)">'+e(p.name)+'</h1>'+
+    (p.pos? '<p class="lede" style="margin-top:20px;font-size:1.1rem">'+e(p.pos)+'</p>' : '')+
+    (p.why? '<p class="lede" style="margin-top:16px">'+e(p.why)+'</p>' : '')+
+    (p.draft?'<div class="note" style="margin-top:22px"><b>Draft page.</b> Written from general platform knowledge, not from a delivered project. Check the claims before publishing.</div>':'')+
+  '</div></section>'+
+  (rel.length>1 ? '<section class="sec-s stone"><div class="mid"><p class="lab">'+rel.length+' projects built on '+e(p.name)+'</p>'+
+     '<h2 style="margin-bottom:22px">Both case studies in full, below</h2><div class="btns">'+
+     rel.map(function(r){ return '<a class="btn b-line" href="#cs-'+r.id+'">'+e(r.name)+(r.variant?' · '+e(r.variant):'')+'</a>'; }).join('')+
+     '</div></div></section>' : '')+
+  rel.map(function(r){
+    return '<div id="cs-'+r.id+'" style="--proj:'+r.accent+';--proj-soft:'+r.soft+'">'+
+      '<section class="sec-s"><div class="mid"><p class="lab">Built on '+e(r.variant||p.name)+' · the full case study</p>'+
+      '<h2>'+e(r.name)+'</h2>'+
+      (r.variant? '<p style="margin-top:10px;font-size:.9375rem;color:var(--mute)">'+e(r.code)+' was authored in '+e(r.variant)+', not Rise — the sims and branching needed slide-level control.</p>':'')+
+      '<p class="lede" style="margin-top:14px;font-size:1.1rem">'+e(r.sum)+'</p>'+
+      '<p class="quote" style="margin-top:24px">'+e(r.hook)+'</p></div></section>'+
+      caseBody(r)+'</div>';
+  }).join('')+
+  '<section class="sec"><div class="wrap g2">'+
+    '<div class="rev"><p class="lab">Capabilities</p>'+p.caps.map(function(c){ return '<div class="cap"><span>'+e(c[0])+'</span><span class="lvl lvl-'+c[1]+'">'+c[1]+'</span></div>'; }).join('')+'</div>'+
+    '<div class="rev"><p class="lab">When it fits</p><ul class="fit yes">'+p.best.map(function(b){return '<li><b>✓</b><span>'+e(b)+'</span></li>';}).join('')+'</ul>'+
+      (p.not && p.not.length? '<p class="lab" style="margin-top:28px">And when it doesn’t</p><ul class="fit no">'+p.not.map(function(b){return '<li><b>✕</b><span>'+e(b)+'</span></li>';}).join('')+'</ul>' : '')+'</div>'+
+  '</div></section>'+
+  '<section class="sec-s stone"><div class="wrap"><p class="lab">Honest comparison</p><h2 style="margin-bottom:26px">Against the other six</h2>'+
+    '<div class="rev">'+t+'</div><p style="margin-top:16px;font-size:.875rem;color:var(--mute)"></p></div></section>'+
+  '<section class="sec-s"><div class="mid head c"><p class="lab">Next step</p>'+
+    '<h2>Thinking about '+e(p.name)+'?</h2>'+
+    '<p class="lede">Tell me what people need to be able to do. If '+e(p.name)+' is the wrong tool for it, I\u2019ll tell you which one isn\u2019t.</p>'+
+    '<div class="btns" style="margin-top:8px"><a class="btn b-fill" href="#/contact">Start a project</a><a class="btn b-line" href="#/work">See all work</a></div>'+
+  '</div></section>';
+};
+
+V['/contact'] = function(){
+  return '<section class="sec-s"><div class="mid head c">'+
+    '<p class="lab lab-m">Contact</p><h1 style="font-size:clamp(2.2rem,4.4vw,3.4rem)">Thirty minutes, no pitch</h1>'+
+    '<p class="lede">Tell me what people are doing and what should be happening instead. I’ll tell you whether it’s a training problem — and if it isn’t, I’ll say so, which is cheaper for both of us.</p>'+
+    '<div class="btns" style="margin-top:8px"><a class="btn b-fill" href="mailto:amrinopedro4399@gmail.com">Email me</a>'+
+    '<a class="btn b-line" href="https://www.upwork.com/freelancers/~017e803ae1bc010840" target="_blank" rel="noopener">Hire me on Upwork ↗</a></div>'+
+  '</div></section>'+
+  '<section class="sec-s"><div class="mid rev">'+emb('booking')+'</div></section>';
+};
+
+/* ---------- nav + router ---------- */
+var NAV=[['Work','#/work'],['About','#/about'],['Contact','#/contact']];
+document.getElementById('nl').innerHTML=NAV.map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>';}).join('');
+document.getElementById('ddm').innerHTML=PLATFORMS.map(function(p){return '<a href="#/platform/'+p.slug+'">'+p.name+'<small>'+p.nav+'</small></a>';}).join('');
+document.getElementById('fp').innerHTML=PLATFORMS.map(function(p){return '<a href="#/platform/'+p.slug+'">'+p.name+'</a>';}).join('');
+var dd=document.getElementById('dd');
+dd.querySelector('button').addEventListener('click',function(ev){ ev.stopPropagation(); dd.classList.toggle('open'); });
+document.addEventListener('click',function(){ dd.classList.remove('open'); });
+document.getElementById('burg').addEventListener('click',function(){
+  var nl=document.getElementById('nl');
+  if(nl.classList.contains('mob')){ nl.classList.remove('mob'); return; }
+  nl.classList.add('mob');
+  nl.innerHTML=NAV.map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>';}).join('')+
+    PROJ.map(function(p){return '<a href="#/work/'+p.id+'">'+p.name+'</a>';}).join('')+
+    PLATFORMS.map(function(p){return '<a href="#/platform/'+p.slug+'">'+p.name+'</a>';}).join('');
+});
+
+var cyc=[];
+function startCycles(){
+  cyc.forEach(function(t){ clearInterval(t); }); cyc=[];
+  if(reduce) return;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rig]'),function(r){
+    var di=r.querySelectorAll('.mac-scr img'), mi=r.querySelectorAll('.iph-scr img');
+    var dots=r.parentNode.querySelectorAll('.dots i');
+    var a=0,b=0;
+    if(di.length>1||mi.length>1){
+      cyc.push(setInterval(function(){
+        if(di.length>1){ di[a].classList.remove('on'); a=(a+1)%di.length; di[a].classList.add('on');
+          if(dots.length){ dots.forEach(function(d,i){ d.className = (i===a?'on':''); }); } }
+        if(mi.length>1){ mi[b].classList.remove('on'); b=(b+1)%mi.length; mi[b].classList.add('on'); }
+      }, 3600));
+    }
+  });
+}
+function reveal(){
+  var els=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)||reduce){ els.forEach(function(x){x.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{threshold:.1});
+  els.forEach(function(x){ io.observe(x); });
+}
+function route(){
+  var h=(location.hash||'#/').replace(/^#/,''), q=h.split('/').filter(Boolean), html;
+  if(q.length===0) html=V['/']();
+  else if(q[0]==='work'&&q[1]) html=V['/work/'](q[1]);
+  else if(q[0]==='platform'&&q[1]) html=V['/platform/'](q[1]);
+  else if(V['/'+q[0]]) html=V['/'+q[0]]();
+  else html=V['/']();
+  document.getElementById('view').innerHTML=html;
+  window.scrollTo(0,0);
+  Array.prototype.forEach.call(document.querySelectorAll('.nlinks a'),function(a){
+    a.className = (a.getAttribute('href')==='#'+('/'+(q[0]||''))) ? 'on':'';
+  });
+  document.getElementById('nl').classList.remove('mob');
+  reveal(); startCycles();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-flip]'), function(box){
+    var fr=box.querySelector('iframe'), ok=false;
+    if(!fr) return;
+    fr.addEventListener('load', function(){ ok=true; });
+    fr.addEventListener('error', function(){ box.classList.add('blocked'); });
+    setTimeout(function(){ if(!ok) box.classList.add('blocked'); }, 7000);
+  });
+  var pt=document.getElementById('paint');
+  if(pt) requestAnimationFrame(function(){ requestAnimationFrame(function(){ pt.classList.add('go'); }); });
+}
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
